@@ -30,3 +30,14 @@ ALTER TYPE estado_donacion_enum ADD VALUE 'Aprobado y Destinado';
 PARA CONSULTAR LA TABLA
 SELECT * FROM public.donaciones
 );
+ADESION COLUMNA NUEVA
+ALTER TABLE donaciones ADD COLUMN ocultar_nombre VARCHAR(10) DEFAULT 'no';
+
+UPDATE donaciones SET ocultar_nombre = 'no' WHERE ocultar_nombre IS NULL;
+
+UPDATE donaciones 
+SET ocultar_nombre = 'si' 
+WHERE nombre = 'Anónimo';
+
+ALTER TABLE donaciones ADD COLUMN genero VARCHAR(20) DEFAULT NULL;
+ALTER TABLE donaciones ADD COLUMN telefono VARCHAR(30) DEFAULT NULL;
